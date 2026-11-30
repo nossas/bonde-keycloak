@@ -1,5 +1,4 @@
 (() => {
-    // Textos traduzidos vêm do template, nos atributos data-* da tag <script>.
     const text = document.currentScript.dataset;
     const state = document.getElementById('state');
     const input = document.getElementById('city');

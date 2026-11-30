@@ -257,7 +257,6 @@
     <#return [properties.kcButtonClass!, properties.kcButtonPrimaryClass!, block?then(properties.kcButtonBlockClass!, ""), properties.kcButtonLargeClass!]?join(" ")>
 </#function>
 
-<#-- O Java envia a chave da mensagem; aqui ela vira texto -->
 <#function errorMessage key="">
     <#return key?has_content?then(msg(key), "")>
 </#function>
