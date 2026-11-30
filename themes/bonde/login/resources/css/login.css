@@ -1003,13 +1003,6 @@ body:is([data-page-id^="login-login-"], .bonde-screen) .card-pf {
     }
 }
 
-@media (max-width: 767px) {
-    body:is([data-page-id^="login-login-"], .bonde-screen) .card-pf {
-        margin-top: auto;
-        margin-bottom: auto;
-    }
-}
-
 #reset-login:focus:not(:focus-visible) {
     outline: none;
 }
@@ -1273,7 +1266,7 @@ body[data-page-id="login-interest-fields"] #kc-profile-form .pf-c-helper-text__i
         padding-bottom: 56px;
     }
 
-    body.bonde-onboarding h1#kc-page-title {
+    body:is([data-page-id^="login-login-"], .bonde-screen) h1#kc-page-title {
         margin-top: 45px;
     }
 }
