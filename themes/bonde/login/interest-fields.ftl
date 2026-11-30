@@ -1,11 +1,11 @@
 <#import "template.ftl" as layout>
 <#import "forms.ftl" as forms>
-<@layout.registrationLayout displayInfo=false displayMessage=false; section>
+<@layout.registrationLayout bodyClass="bonde-screen bonde-onboarding" displayInfo=false displayMessage=false; section>
 
     <#if section = "header">
-        Como você quer participar?
+        ${msg("bondeParticipationTitle")}
     <#elseif section = "description">
-        Escolha os temas que você quer acompanhar e agir junto com a comunidade.
+        ${msg("bondeParticipationDescription")}
     <#elseif section = "form">
         <form id="kc-profile-form" action="${url.loginAction}" method="post">
             
@@ -18,24 +18,24 @@
             
             <@forms.checkboxGroup
                 name="themes"
-                label="Temas de interesse"
-                helpText="Escolha até 3 temas para aprimorar sua experiência."
-                error=themesError!''
+                label=msg("bondeThemes")
+                helpText=msg("bondeThemesHelp")
+                error=forms.errorMessage(themesError!'')
                 required=true
                 selectedValues=themes![]
                 options=[
-                    {"label": "🌱 Clima e meio ambiente", "value": "clima_meio_ambiente"},
-                    {"label": "🏹 Direitos indígenas", "value": "direitos_indigenas"},
-                    {"label": "🏠 Território e moradia", "value": "territorio_moradia"},
-                    {"label": "📚 Educação", "value": "educacao"},
-                    {"label": "🗳️ Política e democracia", "value": "politica_democracia"},
-                    {"label": "🏳️‍🌈 Gênero e diversidade", "value": "genero_diversidade"},
-                    {"label": "🏥 Saúde coletiva", "value": "saude_coletiva"},
-                    {"label": "👮 Segurança pública", "value": "seguranca_publica"},
-                    {"label": "🧑‍🤝‍🧑 Juventude", "value": "juventude"},
-                    {"label": "🎨 Cultura e arte", "value": "cultura_arte"},
-                    {"label": "📱 Comunicação e mídia", "value": "comunicacao_midia"},
-                    {"label": "💼 Trabalho e economia", "value": "trabalho_economia"}
+                    {"label": msg("bondeOption_clima_meio_ambiente"), "value": "clima_meio_ambiente"},
+                    {"label": msg("bondeOption_direitos_indigenas"), "value": "direitos_indigenas"},
+                    {"label": msg("bondeOption_territorio_moradia"), "value": "territorio_moradia"},
+                    {"label": msg("bondeOption_educacao"), "value": "educacao"},
+                    {"label": msg("bondeOption_politica_democracia"), "value": "politica_democracia"},
+                    {"label": msg("bondeOption_genero_diversidade"), "value": "genero_diversidade"},
+                    {"label": msg("bondeOption_saude_coletiva"), "value": "saude_coletiva"},
+                    {"label": msg("bondeOption_seguranca_publica"), "value": "seguranca_publica"},
+                    {"label": msg("bondeOption_juventude"), "value": "juventude"},
+                    {"label": msg("bondeOption_cultura_arte"), "value": "cultura_arte"},
+                    {"label": msg("bondeOption_comunicacao_midia"), "value": "comunicacao_midia"},
+                    {"label": msg("bondeOption_trabalho_economia"), "value": "trabalho_economia"}
                 ]
             />
 
@@ -43,16 +43,16 @@
 
             <@forms.radioGroup
                 name="participationFrequency"
-                label="Como você costuma participar de causas?"
-                helpText="Pense em como você costuma se envolver com causas e agendas importantes para você."
-                error=participationFrequencyError!''
+                label=msg("bondeFrequency")
+                helpText=msg("bondeFrequencyHelp")
+                error=forms.errorMessage(participationFrequencyError!'')
                 required=true
                 selectedValue=participationFrequency!''
                 options=[
-                    {"label": "Ainda não me envolvo como gostaria", "description": "Quero entender melhor essas causas antes de agir.", "value": "not_involved"},
-                    {"label": "Apoio de vez em quando", "description": "Assino, curto ou compartilho, mas não é algo constante.", "value": "occasional"},
-                    {"label": "Estou sempre engajado(a)", "description": "Acompanho de perto a agenda e participo com frequência, online ou presencialmente.", "value": "engaged"},
-                    {"label": "Coloco a mão na massa", "description": "Ajudo a organizar e/ou liderar ações e campanhas.", "value": "hands_on"}
+                    {"label": msg("bondeOption_not_involved"), "description": msg("bondeOption_not_involved_description"), "value": "not_involved"},
+                    {"label": msg("bondeOption_occasional"), "description": msg("bondeOption_occasional_description"), "value": "occasional"},
+                    {"label": msg("bondeOption_engaged"), "description": msg("bondeOption_engaged_description"), "value": "engaged"},
+                    {"label": msg("bondeOption_hands_on"), "description": msg("bondeOption_hands_on_description"), "value": "hands_on"}
                 ]
             />
 
@@ -60,55 +60,46 @@
 
             <@forms.checkboxGroup
                 name="interests"
-                label="Como você quer participar?"
-                helpText="Escolha formas de participação que fazem sentido para você dentro do BONDE."
-                error=interestsError!''
+                label=msg("bondeParticipationTitle")
+                helpText=msg("bondeInterestsHelp")
+                error=forms.errorMessage(interestsError!'')
                 required=true
                 selectedValues=interests![]
                 options=[
-                    {"label": "Quero aprender", "description": "Formação, conteúdos, aulas e materiais de aprofundamento teórico e prático.", "value": "aprender"},
-                    {"label": "Quero agir", "description": "Ações concretas, petições, campanhas e iniciativas de impacto imediato.", "value": "agir"},
-                    {"label": "Quero mobilizar pessoas", "description": "Articular pessoas, organizar grupos, construir redes e liderar processos coletivos.", "value": "mobilizar"}
+                    {"label": msg("bondeOption_aprender"), "description": msg("bondeOption_aprender_description"), "value": "aprender"},
+                    {"label": msg("bondeOption_agir"), "description": msg("bondeOption_agir_description"), "value": "agir"},
+                    {"label": msg("bondeOption_mobilizar"), "description": msg("bondeOption_mobilizar_description"), "value": "mobilizar"}
                 ]
             />
 
             <hr />
 
             <div class="${properties.kcFormGroupClass!}">
-                <label class="${properties.kcLabelClass!}">Termos e privacidade</label>
+                <label class="${properties.kcLabelClass!}">${msg("bondeTerms")}</label>
 
                 <div class="checkbox-group">
                     <@forms.checkbox
                         name="termsAccepted"
-                        label='Li e aceito o <a href="https://bonde-lps-assets.s3.sa-east-1.amazonaws.com/docs/termo_adesao.pdf" target="_blank" rel="noopener noreferrer">Termo de Adesão, Licença de Uso e Assinatura da Comunidade BONDE</a>.'
+                        label=msg("bondeTermsAccept", "https://bonde-lps-assets.s3.sa-east-1.amazonaws.com/docs/termo_adesao.pdf")
                         required=true
                         value="${(termsAccepted!'off')}"
-                        error="${(termsAcceptedError!'')}" />
+                        error=forms.errorMessage(termsAcceptedError!'') />
 
                     <@forms.checkbox
                         name="privacyPolicyAccepted"
-                        label='Li e aceito a <a href="https://bonde-lps-assets.s3.sa-east-1.amazonaws.com/docs/politica_privacidade.pdf" target="_blank" rel="noopener noreferrer">Política de Privacidade e Proteção de Dados do BONDE</a>.'
+                        label=msg("bondePrivacyAccept", "https://bonde-lps-assets.s3.sa-east-1.amazonaws.com/docs/politica_privacidade.pdf")
                         required=true
                         value="${(privacyPolicyAccepted!'off')}"
-                        error="${(privacyPolicyAcceptedError!'')}" />
+                        error=forms.errorMessage(privacyPolicyAcceptedError!'') />
 
                     <@forms.checkbox
                         name="marketingCommsAccepted"
-                        label="Aceito receber comunicações do BONDE sobre conteúdos, novidades e campanhas (opcional)."
+                        label=msg("bondeMarketingAccept")
                         value="${(marketingCommsAccepted!'off')}" />
                 </div>
             </div>
 
-            <div class="${properties.kcFormGroupClass!}">
-              <div id="kc-form-buttons">
-                  <#if isAppInitiatedAction??>
-                      <input class="${properties.kcButtonClass!} ${properties.kcButtonPrimaryClass!} ${properties.kcButtonLargeClass!}" type="submit" value="Continuar" />
-                      <button class="${properties.kcButtonClass!} ${properties.kcButtonDefaultClass!} ${properties.kcButtonLargeClass!}" type="submit" name="cancel-aia" value="true" formnovalidate>${msg("doCancel")}</button>
-                  <#else>
-                      <input class="${properties.kcButtonClass!} ${properties.kcButtonPrimaryClass!} ${properties.kcButtonBlockClass!} ${properties.kcButtonLargeClass!}" type="submit" value="Continuar" />
-                  </#if>
-              </div>
-          </div>
+            <@forms.continueButtons />
         </form>
     </#if>
 </@layout.registrationLayout>

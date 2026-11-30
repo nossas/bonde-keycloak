@@ -37,8 +37,6 @@ public class BondeProfileFieldsRequiredAction implements RequiredActionProvider 
                              user.getFirstAttribute("birthday") : "";
         String identification = user.getFirstAttribute("identification") != null ?
                                 user.getFirstAttribute("identification") : "";
-        String raceColor = user.getFirstAttribute("raceColor") != null ?
-                           user.getFirstAttribute("raceColor") : "";
         String state = user.getFirstAttribute("state") != null ?
                        user.getFirstAttribute("state") : "";
         String city = user.getFirstAttribute("city") != null ? 
@@ -54,7 +52,6 @@ public class BondeProfileFieldsRequiredAction implements RequiredActionProvider 
             .setAttribute("lastName", lastName)
             .setAttribute("birthday", birthday)
             .setAttribute("identification", identification)
-            .setAttribute("raceColor", raceColor)
             .setAttribute("state", state)
             .setAttribute("city", city)
             .setAttribute("allowMemberMessages", allowMemberMessages)
@@ -76,7 +73,6 @@ public class BondeProfileFieldsRequiredAction implements RequiredActionProvider 
         String lastName = formData.getFirst("lastName");
         String birthday = formData.getFirst("birthday");
         String identification = formData.getFirst("identification");
-        String raceColor = formData.getFirst("raceColor");
         String state = formData.getFirst("state");
         String city = formData.getFirst("city");
         String allowMemberMessages = formData.getFirst("allowMemberMessages");
@@ -87,18 +83,17 @@ public class BondeProfileFieldsRequiredAction implements RequiredActionProvider 
         String lastNameError = null;
         String birthdayError = null;
         String identificationError = null;
-        String raceColorError = null;
         String stateError = null;
         String cityError = null;
         boolean hasError = false;
         
         if (firstName == null || firstName.trim().isEmpty()) {
-            firstNameError = "Nome é obrigatório";
+            firstNameError = "bondeFirstNameRequired";
             hasError = true;
         }
 
         if (lastName == null || lastName.trim().isEmpty()) {
-            lastNameError = "Sobrenome é obrigatório";
+            lastNameError = "bondeLastNameRequired";
             hasError = true;
         }
         
@@ -107,29 +102,24 @@ public class BondeProfileFieldsRequiredAction implements RequiredActionProvider 
             try {
                 LocalDate.parse(birthday);
             } catch (DateTimeParseException e) {
-                birthdayError = "Data de nascimento inválida. Use o formato dd/mm/aaaa";
+                birthdayError = "bondeBirthdayInvalid";
                 hasError = true;
             }
         }
         
         logger.debugf("DATA DE NASCIMENTO %s", birthday);
         if (identification == null || identification.trim().isEmpty()) {
-            identificationError = "Como você se identifica é obrigatório";
-            hasError = true;
-        }
-
-        if (raceColor == null || raceColor.trim().isEmpty()) {
-            raceColorError = "Como você se identifica em relação à sua raça/cor é obrigatório";
+            identificationError = "bondeGenderRequired";
             hasError = true;
         }
 
         if (state == null || state.trim().isEmpty()) {
-            stateError = "Estado é obrigatório";
+            stateError = "bondeStateRequired";
             hasError = true;
         }
         
         if (city == null || city.trim().isEmpty()) {
-            cityError = "Cidade é obrigatória";
+            cityError = "bondeCityRequired";
             hasError = true;
         }
         
@@ -140,7 +130,6 @@ public class BondeProfileFieldsRequiredAction implements RequiredActionProvider 
                 .setAttribute("lastName", lastName != null ? lastName : "")
                 .setAttribute("birthday", birthday != null ? birthday : "")
                 .setAttribute("identification", identification != null ? identification : "")
-                .setAttribute("raceColor", raceColor != null ? raceColor : "")
                 .setAttribute("state", state != null ? state : "")
                 .setAttribute("city", city != null ? city : "")
                 .setAttribute("allowMemberMessages", allowMemberMessages != null ? "true" : "false")
@@ -149,7 +138,6 @@ public class BondeProfileFieldsRequiredAction implements RequiredActionProvider 
                 .setAttribute("lastNameError", lastNameError != null ? lastNameError : "")
                 .setAttribute("birthdayError", birthdayError != null ? birthdayError : "")
                 .setAttribute("identificationError", identificationError != null ? identificationError : "")
-                .setAttribute("raceColorError", raceColorError != null ? raceColorError : "")
                 .setAttribute("stateError", stateError != null ? stateError : "")
                 .setAttribute("cityError", cityError != null ? cityError : "")
                 .createForm("profile-fields.ftl");
@@ -168,10 +156,6 @@ public class BondeProfileFieldsRequiredAction implements RequiredActionProvider 
         
         if (identification != null && !identification.trim().isEmpty()) {
             user.setSingleAttribute("identification", identification);
-        }
-
-        if (raceColor != null && !raceColor.trim().isEmpty()) {
-            user.setSingleAttribute("raceColor", raceColor);
         }
 
         if (state != null && !state.trim().isEmpty()) {

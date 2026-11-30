@@ -5,7 +5,7 @@
     <#if section = "header">
         ${msg("doLogIn")}
     <#elseif section = "description">
-        ${msg("loginPasswordInstruction")}
+        ${msg("loginAccountInstruction")}
     <#elseif section = "show-username">
         <@username.restartLogin />
     <#elseif section = "form">

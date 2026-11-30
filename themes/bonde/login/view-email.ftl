@@ -23,7 +23,7 @@
           >
             ${msg("doResend")}
           </button>
-          <a id="reset-login" href="${url.loginRestartFlowUrl}" aria-label="${msg("restartLoginTooltip")}" class="view-email-reset-login pf-c-button pf-m-secondary pf-m-block btn-lg">« Reiniciar login</a>
+          <a id="reset-login" href="${url.loginRestartFlowUrl}" aria-label="${msg("restartLoginTooltip")}" class="view-email-reset-login pf-c-button pf-m-secondary pf-m-block btn-lg">« ${msg("bondeRestartLogin")}</a>
         </div>
       </div>
     </form>

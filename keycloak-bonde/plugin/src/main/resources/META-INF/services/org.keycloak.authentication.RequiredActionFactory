@@ -1,2 +1,3 @@
 org.bonde.keycloak.requiredaction.BondeProfileFieldsRequiredActionFactory
 org.bonde.keycloak.requiredaction.BondeInterestFieldsRequiredActionFactory
+org.bonde.keycloak.requiredaction.BondeUpdatePassword

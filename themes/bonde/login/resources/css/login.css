@@ -238,7 +238,7 @@ body {
     cursor: not-allowed;
 }
 
-.pf-c-form-control[type=password] {
+.pf-c-input-group > .pf-c-form-control {
     border-bottom-right-radius: 0;
     border-top-right-radius: 0;
 }
@@ -952,3 +952,432 @@ ul#kc-totp-supported-apps {
     overflow-wrap: break-word
 }
 /* End Recovery codes */
+
+body:is([data-page-id^="login-login-"], .bonde-screen) h1#kc-page-title {
+    color: #000;
+}
+
+p#kc-page-description:empty {
+    display: none;
+}
+
+:is(#kc-form-login, #kc-profile-form, #kc-passwd-update-form) .pf-c-form-control:not(:hover, :focus, [aria-invalid=true]) {
+    --pf-c-form-control--BorderTopColor: #999;
+    --pf-c-form-control--BorderRightColor: #999;
+    --pf-c-form-control--BorderBottomColor: #999;
+    --pf-c-form-control--BorderLeftColor: #999;
+    outline-color: transparent;
+}
+
+:is(#kc-form-login, #kc-passwd-update-form) .pf-c-form-control:not(:hover, :focus, [aria-invalid=true]) + .pf-c-button.pf-m-control {
+    --pf-c-button--after--BorderColor: #999;
+    border-color: transparent;
+}
+
+body:is([data-page-id^="login-login-"], .bonde-screen) .login-pf-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    box-sizing: border-box;
+    padding-bottom: 20px;
+}
+
+body:is([data-page-id^="login-login-"], .bonde-screen) .card-pf {
+    width: 100%;
+    padding-bottom: 0;
+}
+
+@media (min-width: 768px) {
+    body:is([data-page-id^="login-login-"], .bonde-screen) .login-pf-page {
+        justify-content: center;
+        padding: 90px 120px;
+    }
+
+    body:is([data-page-id="login-login-username"], [data-page-id="login-login-password"]) h1#kc-page-title {
+        margin-top: 6px;
+    }
+
+    body:is([data-page-id^="login-login-"], .bonde-screen) #kc-header-wrapper {
+        padding-top: 0;
+    }
+}
+
+@media (max-width: 767px) {
+    body:is([data-page-id^="login-login-"], .bonde-screen) .card-pf {
+        margin-top: auto;
+        margin-bottom: auto;
+    }
+}
+
+#reset-login:focus:not(:focus-visible) {
+    outline: none;
+}
+
+body.bonde-screen h1#kc-page-title {
+    margin: 0 0 16px;
+    line-height: 24px;
+}
+
+body.bonde-screen p#kc-page-description {
+    margin: 0;
+    line-height: 20px;
+    color: #262626;
+}
+
+body.bonde-screen #kc-content-wrapper {
+    margin-top: 19px;
+}
+
+#bonde-reset-sent #bonde-resend,
+:is(#kc-passwd-update-form, #kc-profile-form, #bonde-password-updated-form) [type="submit"] {
+    height: 46px;
+    margin: 0;
+    padding: 0 24px;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1;
+}
+
+@media (min-width: 768px) {
+    body.bonde-screen h1#kc-page-title {
+        margin-top: 6px;
+    }
+}
+
+@media (max-width: 767px) {
+    body.bonde-screen .card-pf {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    #bonde-reset-sent #bonde-resend,
+    :is(#kc-passwd-update-form, #kc-profile-form, #bonde-password-updated-form) [type="submit"] {
+        height: 40px;
+        font-size: 14px;
+    }
+}
+
+body[data-page-id="login-login-reset-email-sent"] #kc-content-wrapper {
+    border-top: 1px solid #ebebeb;
+}
+
+#bonde-reset-sent {
+    max-width: 462px;
+    margin: 0 auto;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+#bonde-reset-sent .bonde-reset-help {
+    margin: 0;
+    padding: 56px 0 32px;
+    text-align: center;
+    color: #262626;
+}
+
+.bonde-reset-help strong {
+    font-weight: normal;
+}
+
+#bonde-reset-sent form {
+    margin: 0;
+}
+
+#bonde-reset-sent #bonde-resend {
+    letter-spacing: 0.32px;
+}
+
+#bonde-reset-sent #bonde-resend:disabled {
+    background-color: #a6a6a6;
+    color: #4d4d4d;
+    cursor: not-allowed;
+}
+
+.bonde-reset-links {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 16px;
+}
+
+#bonde-reset-sent .bonde-reset-links a {
+    color: #0068b2;
+}
+
+.bonde-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+@media (min-width: 768px) {
+    body[data-page-id="login-login-reset-email-sent"] #kc-content-wrapper {
+        margin-left: -25px;
+        margin-right: -25px;
+    }
+}
+
+#bonde-signup {
+    margin: 16px 0 0;
+    font-size: 13px;
+    text-align: center;
+}
+
+#bonde-signup a {
+    text-decoration: underline;
+}
+
+@media (max-width: 767px) {
+    h1#kc-page-title {
+        text-align: center;
+    }
+
+    #kc-username {
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .bonde-reset-help strong {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: bold;
+    }
+
+    #bonde-reset-sent #bonde-resend {
+        letter-spacing: 0;
+    }
+
+    .bonde-reset-links {
+        margin-top: 32px;
+    }
+}
+
+body[data-page-id="login-login-password-updated"] #kc-content-wrapper {
+    margin-top: 32px;
+}
+
+body:is([data-page-id="login-login-update-password"], .bonde-onboarding) #kc-content-wrapper::before {
+    content: "";
+    display: block;
+    max-width: 618px;
+    height: 1px;
+    margin: 0 auto 26px;
+    background-color: #ebebeb;
+}
+
+:is(#kc-passwd-update-form, #kc-profile-form) > .form-group {
+    margin: 0 0 32px;
+}
+
+:is(#kc-passwd-update-form, #kc-profile-form) > .form-group:last-of-type {
+    margin-bottom: 0;
+}
+
+:is(#kc-passwd-update-form, #kc-profile-form) .pf-c-form__label {
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    color: #262626;
+}
+
+:is(#kc-passwd-update-form, #kc-profile-form) .pf-c-form-control {
+    height: 52px;
+    padding-left: 20px;
+    font-size: 16px;
+}
+
+#kc-passwd-update-form .pf-c-button.pf-m-control {
+    width: 44px;
+    padding: 0;
+}
+
+#kc-passwd-update-form .bonde-password-hint {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 16px;
+    color: #262626;
+}
+
+.bonde-password-hint img {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+#kc-passwd-update-form #kc-form-buttons {
+    margin-top: 0;
+}
+
+@media (min-width: 768px) {
+    body.bonde-screen:where(:not([data-page-id="login-login-reset-email-sent"])) #kc-content-wrapper {
+        margin-left: -40px;
+        margin-right: -40px;
+    }
+}
+
+@media (max-width: 767px) {
+    body:is([data-page-id="login-login-update-password"], .bonde-onboarding) #kc-content-wrapper::before {
+        margin-bottom: 56px;
+    }
+}
+
+#kc-passwd-update-form .form-group > div {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+#kc-profile-form .form-group > label {
+    display: block;
+}
+
+#kc-profile-form select.pf-c-form-control {
+    padding-left: 16px;
+}
+
+#kc-profile-form .pf-c-form-control::placeholder,
+#kc-profile-form select.pf-c-form-control:invalid {
+    color: #737373;
+}
+
+#kc-profile-form select.pf-c-form-control option {
+    color: #262626;
+}
+
+#kc-profile-form .pf-c-helper-text {
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 16px;
+    color: #262626;
+}
+
+body[data-page-id="login-interest-fields"] #kc-profile-form .pf-c-form__label {
+    font-size: 16px;
+    line-height: 24px;
+}
+
+body[data-page-id="login-interest-fields"] #kc-profile-form .pf-c-helper-text {
+    line-height: 12px;
+}
+
+body[data-page-id="login-interest-fields"] #kc-profile-form .pf-c-helper-text__item-text {
+    display: block;
+    line-height: 12px;
+}
+
+@media (max-width: 767px) {
+    body.bonde-onboarding .login-pf-page {
+        padding-bottom: 56px;
+    }
+
+    body.bonde-onboarding h1#kc-page-title {
+        margin-top: 45px;
+    }
+}
+
+#identification ~ .pf-c-helper-text .pf-c-helper-text__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+#identification ~ .pf-c-helper-text .pf-c-helper-text__item::before {
+    content: url(../img/icon-info.svg);
+    flex-shrink: 0;
+    height: 12px;
+    margin-top: 2px;
+    line-height: 0;
+}
+
+#kc-profile-form .checkbox-group {
+    margin: 0;
+}
+
+#kc-profile-form > .checkbox-group {
+    margin-bottom: 32px;
+}
+
+#kc-profile-form .pf-c-switch {
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+#kc-profile-form .pf-c-switch:last-child {
+    margin-bottom: 0;
+}
+
+#kc-profile-form .pf-c-switch__text {
+    font-size: 16px;
+    line-height: 24px;
+    color: #262626;
+}
+
+#kc-profile-form .pf-c-form__label + .checkbox-group {
+    margin-top: 24px;
+}
+
+#kc-profile-form .pf-c-switch + [id^="input-error-"] {
+    display: block;
+    margin: -12px 0 16px 48px;
+}
+
+#kc-profile-form .pf-c-switch__toggle {
+    width: 36px;
+    height: 20px;
+    margin-top: 0;
+}
+
+#kc-profile-form .pf-c-switch__toggle::before {
+    width: 16px;
+    height: 16px;
+}
+
+#kc-profile-form .pf-c-switch__input:not(:checked) ~ .pf-c-switch__toggle {
+    background-color: #d2d2d2;
+}
+
+#kc-profile-form .pf-c-switch__text a {
+    color: #0068b2;
+}
+
+#kc-profile-form hr {
+    margin: 0 0 32px;
+    border-top-color: #ebebeb;
+}
+
+#kc-profile-form .pf-c-toggle-group {
+    gap: 12px;
+    margin-top: 16px;
+}
+
+#kc-profile-form .pf-c-toggle-group__button {
+    min-height: 44px;
+    justify-content: center;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    text-align: left;
+}
+
+#kc-profile-form .pf-c-toggle-group:has(.pf-c-toggle-group__description) .pf-c-toggle-group__button {
+    align-items: flex-start;
+    padding: 14px 20px;
+}
+
+#kc-profile-form .pf-c-toggle-group .pf-c-toggle-group__input {
+    display: block;
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+#kc-profile-form .pf-c-toggle-group__input:focus-visible ~ .pf-c-toggle-group__button {
+    outline: 2px solid #151515;
+    outline-offset: 2px;
+}
