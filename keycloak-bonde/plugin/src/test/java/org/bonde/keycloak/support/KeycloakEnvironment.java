@@ -91,8 +91,22 @@ public final class KeycloakEnvironment implements AutoCloseable {
                 "credentials", List.of(Map.of("type", "password", "value", password, "temporary", false))));
     }
 
-    /** Links de redefinição enviados ao endereço, do mais antigo para o mais novo. */
-    public List<String> resetLinksSentTo(String email) throws Exception {
+    public void registerRequiredAction(String providerId) throws Exception {
+        admin("POST", "/" + REALM + "/authentication/register-required-action",
+                Map.of("providerId", providerId, "name", providerId));
+    }
+
+    /** Convite do administrador: e-mail com um link para as ações obrigatórias. */
+    public void sendInvite(String email, List<String> actions) throws Exception {
+        String users = "/" + REALM + "/users";
+        String id = JSON.readTree(admin("GET", users + "?exact=true&username=" + encode(email), null))
+                .get(0).path("id").asText();
+        admin("PUT", users + "/" + id + "/execute-actions-email?client_id=" + CLIENT_ID
+                + "&redirect_uri=" + encode(REDIRECT_URI), actions);
+    }
+
+    /** Links de ação (convite ou redefinição) enviados ao endereço, do mais antigo para o mais novo. */
+    public List<String> actionLinksSentTo(String email) throws Exception {
         JsonNode items = JSON.readTree(send(HttpRequest.newBuilder(
                 URI.create(mailUrl() + "/api/v2/search?kind=to&query=" + encode(email) + "&limit=50")).build()).body())
                 .path("items");
@@ -104,7 +118,7 @@ public final class KeycloakEnvironment implements AutoCloseable {
             }
             Matcher link = Pattern.compile("href=\"(http[^\"]*action-token[^\"]*)\"").matcher(body);
             if (!link.find()) {
-                throw new AssertionError("e-mail sem link de redefinição");
+                throw new AssertionError("e-mail sem link de ação");
             }
             links.add(link.group(1).replace("&amp;", "&"));
         }
@@ -114,7 +128,7 @@ public final class KeycloakEnvironment implements AutoCloseable {
     /** O envio é assíncrono do ponto de vista do MailHog: espera um pouco antes de contar. */
     public int countMailsTo(String email) throws Exception {
         Thread.sleep(1000);
-        return resetLinksSentTo(email).size();
+        return actionLinksSentTo(email).size();
     }
 
     private String mailUrl() {

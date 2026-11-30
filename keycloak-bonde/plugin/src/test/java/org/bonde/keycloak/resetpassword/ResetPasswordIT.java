@@ -56,7 +56,7 @@ class ResetPasswordIT {
         assertEquals("app", logIn(email, OLD_PASSWORD).name(), "a senha antiga continua valendo");
         assertNotEquals("app", logIn(email, FORGED_PASSWORD).name(), "a senha forjada não pode valer");
 
-        Page newPassword = browser.open(keycloak.resetLinksSentTo(email).get(1));
+        Page newPassword = browser.open(keycloak.actionLinksSentTo(email).get(1));
         assertEquals("login-update-password", newPassword.name());
         Page updated = browser.submit(newPassword.formAction(),
                 Map.of("password-new", NEW_PASSWORD, "password-confirm", NEW_PASSWORD));
