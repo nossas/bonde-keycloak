@@ -74,11 +74,13 @@ jobs:
       uses: docker/metadata-action@v5
       with:
         images: nossas/bonde-keycloak
+        # main: latest + versionamento. Pull request: apenas pr-<número> (imagem de teste, nunca sobrescreve latest)
         tags: |
-          type=raw,value=latest
-          type=sha,prefix={{date 'YYYYMMDD'}}-
-          type=raw,value={{date 'YYYYMMDD'}}-{{sha}}
-          type=raw,value=${{ needs.build-provider.outputs.plugin-version }}
+          type=raw,value=latest,enable=${{ github.ref == 'refs/heads/main' }}
+          type=sha,prefix={{date 'YYYYMMDD'}}-,enable=${{ github.ref == 'refs/heads/main' }}
+          type=raw,value={{date 'YYYYMMDD'}}-{{sha}},enable=${{ github.ref == 'refs/heads/main' }}
+          type=raw,value=${{ needs.build-provider.outputs.plugin-version }},enable=${{ github.ref == 'refs/heads/main' }}
+          type=ref,event=pr
 
     - name: List providers directory (debug)
       run: |
@@ -90,7 +92,8 @@ jobs:
       with:
         context: ./
         file: Dockerfile
-        push: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        # PRs de forks não têm acesso aos secrets, então só publicam PRs do próprio repositório
+        push: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) }}
         tags: ${{ steps.meta.outputs.tags }}
         labels: ${{ steps.meta.outputs.labels }}
         build-args: |
