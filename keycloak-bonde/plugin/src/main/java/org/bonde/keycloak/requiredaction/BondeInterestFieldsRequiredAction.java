@@ -111,31 +111,31 @@ public class BondeInterestFieldsRequiredAction implements RequiredActionProvider
         String termsAcceptedError = null;
         String privacyPolicyAcceptedError = null;
 
-        if ((themesParam == null || themesParam.isEmpty()) || themesParam.size() < 3) {
-            themesError = "Selecione pelo menos 3 temas";
+        if (themesParam == null || themesParam.isEmpty()) {
+            themesError = "bondeThemesMin";
             hasError = true;
         } else if (themesParam.size() > 3) {
-            themesError = "Selecione no máximo 3 temas";
+            themesError = "bondeThemesMax";
             hasError = true;
         }
 
         if ((interestsParam == null || interestsParam.isEmpty())) {
-            interestsError = "Selecione pelo menos um interesse";
+            interestsError = "bondeInterestsRequired";
             hasError = true;
         }
 
         if (participationFrequencyParam == null || participationFrequencyParam.trim().isEmpty()) {
-            participationFrequencyError = "Selecione uma opção";
+            participationFrequencyError = "bondeFrequencyRequired";
             hasError = true;
         }
 
         if (!"on".equals(termsAcceptedParam)) {
-            termsAcceptedError = "Você precisa aceitar o Termo de Adesão para continuar";
+            termsAcceptedError = "bondeTermsRequired";
             hasError = true;
         }
 
         if (!"on".equals(privacyPolicyAcceptedParam)) {
-            privacyPolicyAcceptedError = "Você precisa aceitar a Política de Privacidade para continuar";
+            privacyPolicyAcceptedError = "bondePrivacyRequired";
             hasError = true;
         }
 

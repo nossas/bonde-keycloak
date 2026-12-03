@@ -1,11 +1,11 @@
 <#import "template.ftl" as layout>
 <#import "forms.ftl" as forms>
-<@layout.registrationLayout displayInfo=false; section>
+<@layout.registrationLayout bodyClass="bonde-screen bonde-onboarding" displayInfo=false; section>
 
     <#if section = "header">
-        Crie seu perfil
+        ${msg("bondeProfileTitle")}
     <#elseif section = "description">
-        Você pode completar ou editar suas informações a qualquer momento.
+        ${msg("bondeProfileDescription")}
     <#elseif section = "form">
         <form id="kc-profile-form" action="${url.loginAction}" method="post">
             
@@ -18,76 +18,56 @@
             
             <@forms.inputField
               name="firstName"
-              label="Primeiro nome"
+              label=msg("bondeFirstName")
               required=true
-              placeholder="Seu nome"
+              placeholder=msg("bondeFirstNamePlaceholder")
               value="${(firstName!'')}"
-              error="${(firstNameError!'')}" />
+              error=forms.errorMessage(firstNameError!'') />
 
             <@forms.inputField
               name="lastName"
-              label="Sobrenome"
+              label=msg("bondeLastName")
               required=true
-              placeholder="Seu sobrenome"
+              placeholder=msg("bondeLastNamePlaceholder")
               value="${(lastName!'')}"
-              error="${(lastNameError!'')}" />
+              error=forms.errorMessage(lastNameError!'') />
 
             <@forms.inputField 
                 name="birthday"
-                label="Data de nascimento"
-                helpText="Essa informação não será exibida publicamente."
+                label=msg("bondeBirthday")
                 type="date"
-                placeholder="dd/mm/aaaa"
+                placeholder=msg("bondeBirthdayPlaceholder")
                 value="${(birthday!'')}"
-                error="${(birthdayError!'')}" />
+                error=forms.errorMessage(birthdayError!'') />
             
             <@forms.inputField 
                 name="identification"
-                label="Como você se identifica em relação ao seu gênero?"
+                label=msg("bondeGender")
                 type="select"
                 required=true
-                placeholder="Selecionar"
-                helpText="Essa resposta ajuda a gente a entender quem faz parte da comunidade. Ela não aparece no seu perfil."
+                placeholder=msg("bondeSelect")
+                helpText=msg("bondeGenderHelp")
                 value="${(identification!'')}"
-                error="${(identificationError!'')}"
+                error=forms.errorMessage(identificationError!'')
                 options=["cis_woman", "trans_woman", "cis_man", "trans_man", "non_binary", "unsure", "prefer_not"]
                 optionLabels={
-                    "cis_woman": "Mulher cisgênero",
-                    "trans_woman": "Mulher transgênero",
-                    "cis_man": "Homem cisgênero",
-                    "trans_man": "Homem transgênero",
-                    "non_binary": "Não binária",
-                    "unsure": "Não sei responder",
-                    "prefer_not": "Prefiro não responder"
-                } />
-
-            <@forms.inputField
-                name="raceColor"
-                label="Qual sua raça/cor, segundo os critérios do IBGE?"
-                type="select"
-                required=true
-                placeholder="Selecionar"
-                helpText="Essa informação nos ajuda a compreender quem participa da comunidade e orientar ações de equidade. Ela não aparece no seu perfil."
-                value="${(raceColor!'')}"
-                error="${(raceColorError!'')}"
-                options=["white", "black", "brown", "yellow", "indigenous", "prefer_not"]
-                optionLabels={
-                    "white": "Branca",
-                    "black": "Preta",
-                    "brown": "Parda",
-                    "yellow": "Amarela",
-                    "indigenous": "Indígena",
-                    "prefer_not": "Prefiro não responder"
+                    "cis_woman": msg("bondeGender_cis_woman"),
+                    "trans_woman": msg("bondeGender_trans_woman"),
+                    "cis_man": msg("bondeGender_cis_man"),
+                    "trans_man": msg("bondeGender_trans_man"),
+                    "non_binary": msg("bondeGender_non_binary"),
+                    "unsure": msg("bondeGender_unsure"),
+                    "prefer_not": msg("bondeGender_prefer_not")
                 } />
 
             <@forms.inputField
                 name="state"
-                label="Estado"
+                label=msg("bondeState")
                 type="select"
                 required=true
-                placeholder="Selecionar"
+                placeholder=msg("bondeSelect")
                 value="${(state!'')}"
-                error="${(stateError!'')}"
+                error=forms.errorMessage(stateError!'')
                 options=["AC","AL","AP","AM","BA","CE","DF","ES","GO","MA","MT","MS","MG","PA","PB","PR","PE","PI","RJ","RN","RS","RO","RR","SC","SP","SE","TO"]
                 optionLabels={
                     "AC": "Acre", "AL": "Alagoas", "AP": "Amapá", "AM": "Amazonas",
@@ -101,35 +81,28 @@
             
             <@forms.inputField 
                 name="city"
-                label="Cidade"
+                label=msg("bondeCity")
                 type="text"
                 required=true
-                placeholder="Sua cidade"
+                placeholder=msg("bondeCityPlaceholder")
                 value="${(city!'')}"
-                error="${(cityError!'')}" />
+                error=forms.errorMessage(cityError!'') />
             
             <div class="checkbox-group">
               <@forms.checkbox 
                   name="allowMemberMessages"
-                  label="Permitir que membros enviem mensagens para você."
+                  label=msg("bondeAllowMessages")
                   value="${(allowMemberMessages!'')}" />
                   
               <@forms.checkbox 
                   name="showProfileDirectory"
-                  label="Mostrar seu perfil no diretório de membros."
+                  label=msg("bondeShowProfile")
                   value="${(showProfileDirectory!'')}" />
             </div>
             
-            <div class="${properties.kcFormGroupClass!}">
-              <div id="kc-form-buttons">
-                  <#if isAppInitiatedAction??>
-                      <input class="${properties.kcButtonClass!} ${properties.kcButtonPrimaryClass!} ${properties.kcButtonLargeClass!}" type="submit" value="Continuar" />
-                      <button class="${properties.kcButtonClass!} ${properties.kcButtonDefaultClass!} ${properties.kcButtonLargeClass!}" type="submit" name="cancel-aia" value="true" formnovalidate>${msg("doCancel")}</button>
-                  <#else>
-                      <input class="${properties.kcButtonClass!} ${properties.kcButtonPrimaryClass!} ${properties.kcButtonBlockClass!} ${properties.kcButtonLargeClass!}" type="submit" value="Continuar" />
-                  </#if>
-              </div>
-          </div>
+            <@forms.continueButtons />
         </form>
+        <script src="${url.resourcesPath}/js/cidades.js" defer
+                data-loading="${msg("bondeCityLoading")}" data-placeholder="${msg("bondeSelect")}"></script>
     </#if>
 </@layout.registrationLayout>

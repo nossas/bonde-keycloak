@@ -1,10 +1,9 @@
 <#import "template.ftl" as layout>
+<#import "forms.ftl" as forms>
 <#import "passkeys.ftl" as passkeys>
-<@layout.registrationLayout displayMessage=!messagesPerField.existsError('username') displayInfo=(realm.password && realm.registrationAllowed && !registrationDisabled??); section>
+<@layout.registrationLayout displayMessage=!messagesPerField.existsError('username'); section>
     <#if section = "header">
         ${msg("loginAccountTitle")}
-    <#elseif section = "description">
-        ${msg("loginAccountInstruction")}
     <#elseif section = "form">
         <div id="kc-form">
             <div id="kc-form-wrapper">
@@ -52,21 +51,20 @@
 
                         <div id="kc-form-buttons" class="${properties.kcFormGroupClass!}">
                             <input tabindex="4"
-                                   class="${properties.kcButtonClass!} ${properties.kcButtonPrimaryClass!} ${properties.kcButtonBlockClass!} ${properties.kcButtonLargeClass!}"
-                                   name="login" id="kc-login" type="submit" value="${msg("doLogIn")}"/>
+                                   class="${forms.primaryButtonClass()}"
+                                   name="login" id="kc-login" type="submit" value="${msg("loginNextStep")}"/>
                         </div>
                     </form>
+                </#if>
+                <#if properties.bondeSignupUrl?has_content>
+                    <p id="bonde-signup">
+                        ${msg("bondeNoAccount")} <a tabindex="6" href="${properties.bondeSignupUrl}">${msg("bondeSignup")}</a>
+                    </p>
                 </#if>
             </div>
         </div>
         <@passkeys.conditionalUIData />
 
-    <#elseif section = "info" >
-        <#if realm.password && realm.registrationAllowed && !registrationDisabled??>
-            <div id="kc-registration">
-                <span>${msg("noAccount")} <a tabindex="6" href="${url.registrationUrl}">${msg("doRegister")}</a></span>
-            </div>
-        </#if>
     <#elseif section = "socialProviders" >
         <#if realm.password && social?? && social.providers?has_content>
             <div id="kc-social-providers" class="${properties.kcFormSocialAccountSectionClass!}">

@@ -236,7 +236,7 @@
 -->
 <#macro alert type="info" message="">
     <#if message?has_content>
-        <div class="pf-c-alert pf-m-${type}" aria-label="${type} alert">
+        <div class="pf-c-alert pf-m-${type}" aria-label="${msg("bondeAlert")}">
             <div class="pf-c-alert__icon">
                 <#if type == "danger">
                     <i class="fas fa-exclamation-circle"></i>
@@ -251,4 +251,25 @@
             </div>
         </div>
     </#if>
+</#macro>
+
+<#function primaryButtonClass block=true>
+    <#return [properties.kcButtonClass!, properties.kcButtonPrimaryClass!, block?then(properties.kcButtonBlockClass!, ""), properties.kcButtonLargeClass!]?join(" ")>
+</#function>
+
+<#function errorMessage key="">
+    <#return key?has_content?then(msg(key), "")>
+</#function>
+
+<#macro continueButtons>
+    <div class="${properties.kcFormGroupClass!}">
+        <div id="kc-form-buttons">
+            <#if isAppInitiatedAction??>
+                <input class="${primaryButtonClass(false)}" type="submit" value="${msg("bondeContinue")}" />
+                <button class="${properties.kcButtonClass!} ${properties.kcButtonDefaultClass!} ${properties.kcButtonLargeClass!}" type="submit" name="cancel-aia" value="true" formnovalidate>${msg("doCancel")}</button>
+            <#else>
+                <input class="${primaryButtonClass()}" type="submit" value="${msg("bondeContinue")}" />
+            </#if>
+        </div>
+    </div>
 </#macro>

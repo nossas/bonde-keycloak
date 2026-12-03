@@ -3,12 +3,9 @@
     <label id="kc-attempted-username">
         <span>${msg("showUsername")}</span> <strong>${auth.attemptedUsername}</strong>
     </label>
-    <a id="reset-login" href="${url.loginRestartFlowUrl}" aria-label="${msg("restartLoginTooltip")}">
+    <a id="reset-login" href="${url.loginRestartFlowUrl}">
         ${msg("restartLogin")}
-        <div class="kc-login-tooltip">
-            <i class="${properties.kcResetFlowIcon!}"></i>
-            <span class="kc-tooltip-text">${msg("restartLoginTooltip")}</span>
-        </div>
+        <i class="fa fa-refresh" aria-hidden="true"></i>
     </a>
 </div>
 </#macro>
