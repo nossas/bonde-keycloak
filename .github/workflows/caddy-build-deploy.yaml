@@ -7,6 +7,8 @@ on:
       - 'Dockerfile.caddy'
   pull_request:
     branches: [ main ]
+    paths:
+      - 'Dockerfile.caddy'
 
 jobs:
   build-and-test:
